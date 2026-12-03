@@ -1,0 +1,9 @@
+Firebase project: aleesshoping-p
+[ ] Authentication > Sign-in method > Email/Password: Enable
+[ ] Firestore Database: Create database (if not already created)
+[ ] Firestore Rules: publish firestore.rules from this ZIP
+[ ] Upload files to the root of the NEW independent GitHub repository
+[ ] GitHub Settings > Pages > Deploy from main / (root)
+[ ] Test sign-up, sign-in, save CV, public CV link, certificate popup and PDF printing
+
+No Firebase Storage bucket or Storage rules are required. Images are compressed in the browser and embedded in each CV document in Firestore. Keep the full document under 850KB; Firestore's hard document limit is 1MiB.
