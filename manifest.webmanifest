@@ -1,0 +1,25 @@
+{
+  "name": "CV Studio - Professional CV Builder",
+  "short_name": "CV Studio",
+  "description": "أنشئ سيرتك الذاتية وشاركها",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf4f7",
+  "theme_color": "#102f46",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

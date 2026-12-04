@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f46"><title>لوحة إدارة CV Studio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="style-additions.css">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script>
+</head><body><header class="topbar"><a class="brand" href="./">CV Studio · الإدارة</a><div class="top-actions"><a class="ghost" href="./">العودة للموقع</a><button id="adminLogout" class="ghost hidden">تسجيل الخروج</button></div></header>
+<main class="shell"><section id="adminLogin" class="panel auth-panel"><div class="eyebrow">ADMIN ACCESS</div><h1>دخول الإدارة</h1><p class="muted">سجّل الدخول بحساب Firebase المصرّح له كمسؤول.</p><form id="adminLoginForm" class="form-grid"><label>البريد الإلكتروني<input id="adminEmail" type="email" required autocomplete="username"></label><label>كلمة المرور<input id="adminPassword" type="password" required autocomplete="current-password"></label><button class="primary full" type="submit">دخول</button></form><p id="adminLoginMsg" class="notice" role="status"></p></section>
+<section id="adminPanel" class="hidden"><div class="builder-heading"><div><div class="eyebrow">CV STUDIO</div><h1>طلبات نشر السير الذاتية</h1><p class="muted">راجع بيانات التحويل في كليك ثم وافق على النشر أو ارفض الطلب.</p></div><button id="refreshAdmin" class="secondary">تحديث الطلبات</button></div><div id="adminRequests" class="panel"><p class="muted">جارٍ تحميل الطلبات...</p></div></section></main>
+<script src="admin.js"></script></body></html>
