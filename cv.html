@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f46"><title>Professional CV</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cv-enhancements.css">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script></head>
+<body class="public-body" translate="yes">
+<div class="public-tools"><button id="cvLang" class="tool-btn" aria-label="Switch CV language">العربية</button><button id="pdfBtn" class="tool-btn" aria-label="Download PDF">Download PDF</button><button id="browserTranslateBtn" class="tool-btn translate-tool" type="button" aria-label="Translate this page">文A</button></div>
+<div id="cvLoading" class="loading">Loading CV…</div><main id="cvRoot" class="cv-sheet hidden"></main>
+<div id="certModal" class="modal hidden" role="dialog" aria-modal="true"><button id="closeModal" class="modal-close">×</button><button id="prevCert" class="modal-nav prev">‹</button><img id="modalPhoto" alt="Certificate"><button id="nextCert" class="modal-nav next">›</button></div>
+<div id="cvError" class="error-page hidden"></div>
+<div id="translateHelp" class="translate-help hidden" role="dialog" aria-modal="true"><div class="translate-help-card"><button id="closeTranslateHelp" class="translate-help-close" aria-label="Close">×</button><h2>ترجمة الصفحة من المتصفح</h2><p>لترجمة السيرة بالكامل استخدم أمر الترجمة الأصلي في المتصفح:</p><ul><li><b>Chrome على Android:</b> افتح قائمة ⋮ ثم اختر «ترجمة» وحدد العربية أو English.</li><li><b>Safari على iPhone:</b> اضغط زر aA بجانب عنوان الموقع، ثم «ترجمة إلى…» واختر اللغة.</li></ul><p class="translate-note">قد تختلف التسمية حسب إصدار المتصفح واللغة. لا تسمح صفحات الويب بتشغيل هذه الواجهة الأصلية تلقائياً.</p></div></div>
+<script src="cv.js"></script><script src="cv-enhancements.js"></script></body></html>
