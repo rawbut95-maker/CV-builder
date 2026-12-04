@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f46"><title>Professional CV</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script></head>
+<body class="public-body" translate="yes">
+<div class="public-tools-bottom" id="publicTools">
+ <button id="translateCvBtn" class="tool-btn" type="button" aria-label="Translate CV"><span class="tool-icon" aria-hidden="true">文A</span><span id="translateCvLabel">ترجمة إلى الإنجليزية</span></button>
+ <button id="pdfBtn" class="tool-btn" type="button"><span class="tool-icon" aria-hidden="true">PDF</span><span id="pdfLabel">تحميل PDF</span></button>
+</div>
+<div id="cvLoading" class="loading">Loading CV…</div><main id="cvRoot" class="cv-sheet hidden"></main>
+<div id="pdfAppendix" class="pdf-appendix" aria-hidden="true"></div>
+<div id="certModal" class="modal hidden" role="dialog" aria-modal="true"><button id="closeModal" class="modal-close" type="button">×</button><button id="prevCert" class="modal-nav prev" type="button">‹</button><img id="modalPhoto" alt="Certificate"><button id="nextCert" class="modal-nav next" type="button">›</button></div>
+<div id="cvError" class="error-page hidden"></div>
+<script src="cv.js"></script>
+</body></html>
