@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(data) { return signedIn() && data.ownerId == request.auth.uid; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      // A user may verify their own admin membership; only the Firebase Console owner provisions admins.
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /cvs/{cvId} {
+      allow get, list: if isAdmin() || resource.data.published == true || isOwner(resource.data);
+
+      // Every new user submission enters the review queue and is private.
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.published == false
+        && request.resource.data.status == 'pending_review'
+        && request.resource.data.payment.senderName is string
+        && request.resource.data.payment.senderName.size() > 0
+        && request.resource.data.payment.recipient == 'TAFAQ';
+
+      // Admins control publication status. Owners may edit their own content only
+      // without changing publication/review state, or resubmit an already-published CV for review.
+      allow update: if isAdmin()
+        || (isOwner(resource.data)
+            && request.resource.data.ownerId == resource.data.ownerId
+            && (
+              ((resource.data.published == true || resource.data.status == 'rejected')
+               && request.resource.data.published == false
+               && request.resource.data.status == 'pending_review'
+               && request.resource.data.payment.senderName is string
+               && request.resource.data.payment.senderName.size() > 0
+               && request.resource.data.payment.recipient == 'TAFAQ')
+            ));
+
+      allow delete: if isAdmin() || isOwner(resource.data);
+    }
+  }
+}
